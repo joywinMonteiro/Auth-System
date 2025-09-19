@@ -3,11 +3,14 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 
 const authMiddleware = async (req, res, next) => {
-  const authHeader = req.headers.authorization || req.cookies?.authorization;
+  const authHeader = req.headers["authorization"] || req.cookies?.authorization;
+  console.log("🔍 Authorization Header:", authHeader);
+
   if (!authHeader) return res.status(401).json({ message: 'No token provided' });
 
   const token = authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : authHeader;
-
+  console.log("🔑 Extracted Token:", token);
+  
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(payload.sub).select('-password');
