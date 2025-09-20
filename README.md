@@ -1,17 +1,48 @@
-# Auth System
+# 🔐 Auth-System (Node.js + Express + MongoDB)
 
-Features:
-- Register / Login with email & password
-- JWT access + refresh tokens (rotation)
-- Role-based access (user/admin)
-- Google OAuth (Passport)
-- Password reset via email (nodemailer/Ethereal)
+A production-ready **Authentication & Authorization System** built with Node.js, Express, MongoDB, JWT, and Passport (Google OAuth).  
+Includes role-based access (admin/user), refresh tokens, password reset, and Docker support.
 
-Setup:
-1. Copy `.env.example` -> `.env` and fill values (MONGO_URI, JWT_SECRET, FRONTEND_URL etc.)
-2. `npm install`
-3. `npm run dev` (requires nodemon) or `npm start`
+---
 
-Notes:
-- If you don't set SMTP credentials, the app uses Ethereal for test emails and logs a preview URL to console.
-- Frontend should handle receiving tokens on OAuth callback (redirect URL includes tokens).
+## ✨ Features
+- User **Register & Login** with JWT
+- **Access + Refresh tokens**
+- **Role-based access control** (Admin/User)
+- `GET /me` → current user profile
+- Admin-only: **Get all users** / **Delete user**
+- **Password reset** via email
+- **Google OAuth** login
+- **Dockerized** for easy setup (Node + MongoDB)
+
+---
+
+## 📦 Tech Stack
+- **Backend**: Node.js, Express
+- **Database**: MongoDB + Mongoose
+- **Auth**: JWT, Passport (Google OAuth)
+- **Email**: Nodemailer
+- **Containerization**: Docker & Docker Compose
+
+---
+
+## ⚡ Installation
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/joywinMonteiro/Auth-System.git
+cd Auth-System
+
+## Install dependencies
+npm install
+
+
+## Run Locally
+npm run dev
+## Server runs at: http://localhost:5000
+
+
+## Build and start containers
+docker-compose up --build -d
+
+
