@@ -4,7 +4,7 @@ import { body } from 'express-validator';
 import passport from 'passport';
 // const { authenticate } = pkg;
 
-import { register, login, refresh, logout, forgotPassword, resetPassword, googleAuthRedirect } from '../controllers/authController.js';
+import { register, login, logout, forgotPassword, resetPassword, googleAuthRedirect } from '../controllers/authController.js';
 import { authMiddleware } from '../middleware/auth.js';
 
 // Register
@@ -28,8 +28,6 @@ router.post(
   login
 );
 
-// Refresh
-router.post('/refresh', refresh);
 
 // Logout
 router.post('/logout', logout);
@@ -37,10 +35,11 @@ router.post('/logout', logout);
 // Forgot / Reset
 router.post('/forgot', forgotPassword);
 router.post('/reset/:userId/:token', resetPassword);
-
+  
 // Google OAuth
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 router.get('/google/callback', passport.authenticate('google', { session: false, failureRedirect: '/login' }), googleAuthRedirect);
+
 
 router.get('/me', authMiddleware, (req, res) => {
   res.json({ user: req.user });
